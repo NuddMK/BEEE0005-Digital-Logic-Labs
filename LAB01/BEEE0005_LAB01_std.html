@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEEE0005 LAB01 — สมุดบันทึกผล ตาราง 1.1–1.3</title>
+<style>
+:root{font-family:Tahoma,'Noto Sans Thai',Arial,sans-serif;color:#153248;background:#eff4f7;font-size:15px}*{box-sizing:border-box}body{margin:0}main{max-width:1140px;margin:auto;padding:20px}header{background:#143e54;color:white;padding:22px;border-radius:14px}h1{font-size:25px;margin:4px 0}h2{font-size:20px;margin:0 0 9px}p{line-height:1.65}section{background:white;padding:20px;margin:17px 0;border:1px solid #d4e1e9;border-radius:14px}button,input,textarea{font:inherit;border:1px solid #bbccd8;border-radius:7px;padding:8px;background:white;color:#14344c}button{cursor:pointer}button:hover{background:#e5f6f2}button.primary{background:#00796f;color:white;border-color:#00796f}button.primary:hover{background:#005f58}label{display:inline-block;margin:5px 12px 6px 0}label input{margin-left:7px}input.mini{width:94px;max-width:100%;padding:7px}input.wide{width:180px;max-width:100%}input[data-field]{font-family:Consolas,monospace}textarea{width:100%;min-height:90px;line-height:1.6}.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}th,td{border:1px solid #c7d5de;padding:8px;text-align:center;vertical-align:middle}th{background:#e7f0f5;font-weight:700}th.group{background:#dcebe7}.note{padding:10px 13px;background:#f4f8fa;border-left:4px solid #00796f}.small{color:#566e7c;font-size:13px}.status{font-size:13px;color:#11694d}.pill{display:inline-block;background:#dff1ed;color:#0a675b;padding:4px 10px;border-radius:20px;font-size:12px}.left{text-align:left}.muted{color:#667885}#feedback{min-height:20px}ul{line-height:1.7}footer{font-size:12px;color:#526978;margin:20px 0} @media(max-width:700px){main{padding:9px}section{padding:12px}header{padding:14px}th,td{padding:5px}table{font-size:12px}}@media print{@page{size:A4 landscape;margin:10mm}body{background:white}main{max-width:none;padding:0}header{background:white;color:#000;border:1px solid #555;padding:8px}section{border:0;border-top:1px solid #ccc;border-radius:0;padding:6px;margin:8px 0;break-inside:avoid}h1{font-size:18px}h2{font-size:15px}th,td{padding:4px;font-size:10px}button,.bar,.no-print,#feedback{display:none!important}input,textarea{border:0;border-bottom:1px dotted #aaa;border-radius:0;padding:1px;background:transparent}input.mini{width:68px}textarea{min-height:55px}.note{background:white;border-left:2px solid #555}.small{font-size:10px}}
+
+/* แสดงสถานะรายช่องและเหตุผลที่ต้องแก้ไข */
+td.field-ok{background:#e9f8ef}td.field-error{background:#fff0ed}td.field-missing{background:#fff8e5}
+td.field-pending{background:#eef5ff}
+input.answer-ok{border:2px solid #17834e}input.answer-error{border:2px solid #ba3a24}input.answer-missing{border:2px solid #b68a22}
+.field-detail{display:block;font-size:12px;line-height:1.4;margin:5px auto 0;max-width:220px;white-space:normal;color:#92351f}
+.field-detail.ok{color:#12623b}.field-detail.missing{color:#845a0b}.field-detail.pending{color:#305b92}
+@media print{.field-detail{font-size:9px}td.field-error,td.field-ok,td.field-missing{background:transparent}}
+
+.learning-block{border:1px solid #cddfe6;border-radius:12px;padding:16px;margin:15px 0;background:#fafdff}.learning-block h3{margin:0 0 10px;color:#124b5e}.learning-block p{margin:8px 0 12px}.block-label{display:block;margin:13px 0 7px;font-weight:600}.block-label textarea{display:block;margin-top:7px;font-weight:400;min-height:85px}.formula-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}.formula-grid label{display:block;margin:0;font-weight:600}.formula-grid input{width:100%;margin-top:5px;font-weight:400}.block-label select{margin-left:8px;max-width:100%;font:inherit;padding:8px;border:1px solid #bbccd8;border-radius:7px;background:white}.check-label{display:block;margin:8px 0}.check-label input{width:17px;height:17px;vertical-align:middle;accent-color:#00796f}details{margin:10px 0}details summary{cursor:pointer;color:#00645b;font-weight:600}@media(max-width:680px){.formula-grid{grid-template-columns:1fr}}@media print{.learning-block{break-inside:auto;background:white;padding:9px;border-color:#bbb}.formula-grid{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body><main>
+<header><span class="pill">LAB01 • ระบบตัวเลขและรหัส</span><h1>Dashboard บันทึกผลการทดลอง</h1><div>รายวิชา BEEE0005 วงจรดิจิทัลและการออกแบบลอจิก • ตารางที่ 1.1, 1.2 และ 1.3</div><div class="small" style="color:inherit">ไฟล์ HTML เดียว • ใช้งานออฟไลน์ • ผลทดลองจริงไม่ถูกสร้างอัตโนมัติ</div></header>
+<section><h2>ข้อมูลผู้ทดลอง</h2><label>รหัสนักศึกษา <input id="studentId" autocomplete="off" placeholder="รหัสนักศึกษา" class="wide"></label><label>ชื่อ–สกุล <input id="studentName" class="wide"></label><label>กลุ่ม <input id="group" class="mini"></label><label>วันที่ <input id="labDate" type="date"></label>
+<div class="bar no-print"><button class="primary" id="save">บันทึกลงเครื่อง</button><button id="exportJSON">ส่งออก JSON</button><button id="exportCSV">ส่งออก CSV</button><button id="importBtn">นำเข้า JSON</button><input id="importFile" type="file" accept=".json,application/json" hidden><button id="print">พิมพ์ / PDF</button><button id="reset">ล้างข้อมูลปัจจุบัน</button></div><p id="feedback" class="status" role="status"></p><p class="small">บันทึกอัตโนมัติในเบราว์เซอร์เครื่องนี้เมื่อแก้ไขข้อมูล แต่ควรส่งออก JSON เพื่อสำรองงาน ไม่ควรใช้เครื่องร่วมกันโดยไม่มีการสำรองข้อมูล</p></section>
+<section><h2>ตารางที่ 1.1 การแปลงระบบตัวเลข</h2><p class="note">จุดประสงค์ 1.1, 1.2, 1.4 • ให้นักศึกษาแปลงเลขฐานสิบเป็นฐานสอง ฐานแปด และฐานสิบหกด้วยตนเองก่อนตรวจคำตอบ</p><div class="scroll"><table id="t11"><thead><tr><th>เลขฐานสิบ (กำหนด)</th><th>ฐานสอง (ทำนาย)</th><th>ฐานแปด (ทำนาย)</th><th>ฐานสิบหก (ทำนาย)</th><th>ผลตรวจคำตอบ</th><th>ผลสังเกต NX-4i (ถ้าทดลองจริง)</th></tr></thead><tbody></tbody></table></div><div class="bar no-print"><button data-check="11" class="primary">ตรวจคำตอบตาราง 1.1</button></div><label style="display:block">อธิบายวิธีตรวจความถูกต้อง <textarea data-field="11|analysis" placeholder="อธิบายการตรวจสอบจากน้ำหนักประจำหลักหรือแปลงกลับเป็นฐานสิบ"></textarea></label></section>
+<section><h2>ตารางที่ 1.2 การแปลงรหัส BCD และ Gray Code</h2><p class="note">จุดประสงค์ 1.3, 1.4, 1.6 • BCD 8421 แยกทีละหลักฐานสิบ ส่วน Gray ใช้ XOR ระหว่างบิตฐานสองที่อยู่ติดกัน</p>
+<h3>ส่วน ก — รหัส BCD 8421</h3><div class="scroll"><table id="t12a"><thead><tr><th>เลขฐานสิบ (กำหนด)</th><th>BCD ที่ทำนาย</th><th>ผลตรวจคำตอบ</th><th>หมายเหตุ / ผลทดลองจริง (ถ้ามี)</th></tr></thead><tbody></tbody></table></div><div class="bar no-print"><button data-check="12a" class="primary">ตรวจคำตอบ BCD</button></div>
+<h3>ส่วน ข — Binary เป็น Gray Code</h3><div class="scroll"><table id="t12b"><thead><tr><th>Binary (กำหนด)</th><th>Gray ที่ทำนาย</th><th>ผลจำลอง Dashboard (กรอกเอง)</th><th>ผล NX-4i จริง (กรอกเอง)</th><th>ผลตรวจคำตอบ</th></tr></thead><tbody></tbody></table></div><div class="bar no-print"><button data-check="12b" class="primary">ตรวจคำตอบ Gray</button></div><label style="display:block">วิเคราะห์ความแตกต่างของรหัส / ผลทดลอง <textarea data-field="12|analysis" placeholder="เปรียบเทียบรหัส BCD, Gray และผลที่สังเกตจริง"></textarea></label></section>
+<section><h2>ตารางที่ 1.3 ออกแบบวงจรแปลง Binary เป็น Gray Code</h2><p class="note">จุดประสงค์ 1.4, 1.5, 1.6 • ออกแบบตารางความจริงครบ 16 กรณี ระบุสมการ G3=B3, G2=B3⊕B2, G1=B2⊕B1, G0=B1⊕B0 และบันทึกหลักฐานการทดสอบ</p>
+<div class="scroll"><table id="t13"><thead><tr><th>Binary B3B2B1B0</th><th>Gray ที่ออกแบบ (G3G2G1G0)</th><th>ผลจำลอง Dashboard (กรอกเอง)</th><th>ผล FPGA จริง (ถ้าทดลอง)</th><th>ผลตรวจการออกแบบ</th></tr></thead><tbody></tbody></table></div><div class="bar no-print"><button data-check="13" class="primary">ตรวจตารางความจริง 16 กรณี</button></div><p id="truthSummary" class="note" aria-live="polite">ยังไม่ได้ตรวจตาราง 1.3 — กรอกคำตอบและกดตรวจเพื่อดูจำนวนที่ถูก/ผิด/ยังไม่ครบ</p>
+<p class="small"><b>แนวทางการทำงาน:</b> สร้างตารางความจริง 16 กรณีด้านบนให้เสร็จ ก่อนตอบคำถามด้านล่าง นักศึกษาต้องเขียนเหตุผลและหลักฐานด้วยตนเอง ระบบไม่ให้คะแนนคำอธิบายอัตโนมัติ</p>
+<div class="learning-block"><h3>กิจกรรม 1.3 ก — ออกแบบวงจร (จุดประสงค์ 1.5 • CLO2/PLO2)</h3>
+<p>โจทย์: ออกแบบวงจรแปลงเลขฐานสอง 4 บิต B3 B2 B1 B0 เป็นรหัส Gray 4 บิต G3 G2 G1 G0 โดยใช้ความสัมพันธ์ของแต่ละบิต สร้างสมการและอธิบายการเชื่อมต่อให้ผู้อื่นทำตามได้</p>
+<div class="formula-grid"><label>สมการ G3 <input data-field="13|equation|g3" aria-label="สมการ G3" placeholder="เขียนสมการ G3"></label><label>สมการ G2 <input data-field="13|equation|g2" aria-label="สมการ G2" placeholder="เขียนสมการ G2"></label><label>สมการ G1 <input data-field="13|equation|g1" aria-label="สมการ G1" placeholder="เขียนสมการ G1"></label><label>สมการ G0 <input data-field="13|equation|g0" aria-label="สมการ G0" placeholder="เขียนสมการ G0"></label></div>
+<label class="block-label">1) อธิบายหลักการที่ใช้สร้างสมการ และเหตุผลที่เลือก XOR<textarea data-field="13|design|reason" placeholder="อธิบายเหตุผลของสมการแต่ละบิต โดยไม่คัดลอกจากคำตอบสำเร็จรูป"></textarea></label>
+<label class="block-label">2) อธิบายการเชื่อมต่ออินพุต B3–B0 ไปยังเอาต์พุต G3–G0 และจำนวน XOR ที่ต้องใช้<textarea data-field="13|design|connection" placeholder="ระบุอินพุตของเกตแต่ละตัว และเอาต์พุตที่เชื่อมต่ออย่างชัดเจน"></textarea></label>
+<label class="block-label">3) ยกตัวอย่างอินพุต 1 ค่า แล้วแสดงวิธีหาค่า Gray ทีละบิต<textarea data-field="13|design|worked" placeholder="ตัวอย่าง: เลือกอินพุตและคำนวณ G3, G2, G1, G0 ทีละตำแหน่ง"></textarea></label>
+<details><summary>คำใบ้สำหรับการออกแบบ (ไม่แสดงคำตอบทั้งตาราง)</summary><p>บิตบนสุดของ Gray เท่ากับบิตบนสุดของ Binary ส่วนบิต Gray ที่เหลือได้จาก XOR ของบิต Binary ที่อยู่ติดกัน ตรวจโดยเปรียบเทียบผลทีละบิต</p></details></div>
+<div class="learning-block"><h3>กิจกรรม 1.3 ข — วิเคราะห์และสื่อสารผล (จุดประสงค์ 1.4, 1.6 • CLO3/PLO1/PLO3)</h3>
+<p>กดตรวจตารางความจริงก่อน แล้วอธิบายเฉพาะผลที่มีหลักฐานจริง โดยแยกผลคำทำนาย/ซอฟต์แวร์/ฮาร์ดแวร์ให้ชัดเจน</p>
+<label class="block-label">1) สรุปผลการตรวจตารางความจริง 16 กรณี<textarea data-field="13|analysis|truth" placeholder="ระบุจำนวนกรณีถูก ผิด ยังไม่กรอก และกรณีที่ต้องแก้ไข"></textarea></label>
+<label class="block-label">2) อธิบายกรณีที่ผลไม่ตรง รวมถึงวิธีตรวจสอบหรือแก้ไข<textarea data-field="13|analysis|errors" placeholder="หากไม่พบข้อผิดพลาด ให้ระบุวิธีที่ใช้ตรวจยืนยัน ไม่ต้องสร้างข้อผิดพลาดสมมติ"></textarea></label>
+<label class="block-label">3) ระบุแหล่งข้อมูลที่นำมาเปรียบเทียบ<textarea data-field="13|analysis|comparison" placeholder="แยกผลคำนวณ ผลจาก Dashboard และผลที่วัดจริง พร้อมอธิบายความเหมือน/ต่าง"></textarea></label>
+<label class="block-label">4) สรุปข้อค้นพบด้วยภาษาวิศวกรรมที่ชัดเจน<textarea data-field="13|analysis|communication" placeholder="สรุปหลักการทำงาน ผลทดสอบ ข้อจำกัด และแนวทางตรวจสอบซ้ำ"></textarea></label>
+<label class="block-label">สถานะการทดสอบกับอุปกรณ์จริง <select data-field="13|hardware|status" aria-label="สถานะการทดลอง FPGA จริง"><option value="">-- โปรดเลือก --</option><option value="not-done">ยังไม่ได้ทดสอบฮาร์ดแวร์จริง</option><option value="nx4i">ทดสอบ NX-4i จริง</option><option value="fpga">ทดสอบ DE10-Lite จริง</option><option value="both">ทดสอบทั้ง NX-4i และ DE10-Lite จริง</option></select></label>
+<p class="small">หากยังไม่ได้ทดสอบกับบอร์ดจริง ให้เลือก “ยังไม่ได้ทดสอบฮาร์ดแวร์จริง” และเว้นช่องผล FPGA จริงในตารางไว้ตามเดิม</p></div>
+<div class="learning-block"><h3>รายการตรวจตนเองก่อนส่งงาน</h3><p class="small">ทำเครื่องหมายเมื่อมีหลักฐานในงานของตนเอง (ไม่ได้ใช้เป็นคะแนนอัตโนมัติ)</p>
+<label class="check-label"><input type="checkbox" data-field="13|selfcheck|truth"> กรอกและตรวจตารางความจริง 16 กรณีแล้ว</label>
+<label class="check-label"><input type="checkbox" data-field="13|selfcheck|logic"> เขียนสมการ G3–G0 พร้อมอธิบายเหตุผลแล้ว</label>
+<label class="check-label"><input type="checkbox" data-field="13|selfcheck|wiring"> อธิบายอินพุต–เอาต์พุตและการเชื่อมต่อวงจรแล้ว</label>
+<label class="check-label"><input type="checkbox" data-field="13|selfcheck|evidence"> วิเคราะห์ผลตามหลักฐานและแยกผลจริงออกจากผลจำลองแล้ว</label>
+</div></section>
+<section><h2>สรุปผลการทดลองและการประเมินตนเอง</h2><label style="display:block">สรุปผลตามจุดประสงค์ 1.1–1.6 <textarea data-field="summary" placeholder="ระบุว่าบรรลุข้อใด มีหลักฐานอะไร และส่วนใดยังไม่ทดลองจริง"></textarea></label><p class="small">ผลการตรวจคำตอบเป็นการประเมินส่วนคำนวณ/การออกแบบในซอฟต์แวร์ ไม่ใช่หลักฐานว่าทดลองฮาร์ดแวร์ผ่านแล้ว</p></section>
+<footer>บันทึกผล LAB01 • แยกช่องคำทำนาย ผลจำลอง และผลทดลองจริง • ไม่มีการเติมข้อมูลผลจริงหรือการให้คะแนน CLO/PLO อัตโนมัติ</footer>
+</main>
+<script>
+(()=>{'use strict';
+const nums=[3,5,9,12,15], decs=[7,12,25,39], grays=['0000','0001','0011','0111','1010','1111'];
+const bin4=n=>n.toString(2).padStart(4,'0');const gray=b=>bin4(parseInt(b,2)^(parseInt(b,2)>>1));const bcd=n=>String(n).split('').map(x=>bin4(Number(x))).join(' ');
+const inputs={};
+const make=(t,id,label,expected,extra,typ)=>{let tr=document.createElement('tr');let th=document.createElement('th');th.scope='row';th.textContent=label;tr.appendChild(th);let cols=[];for(let i=0;i<extra;i++){let td=document.createElement('td'), inp=document.createElement('input');inp.type='text';inp.className='mini';inp.setAttribute('aria-label',`${id} คอลัมน์ ${i+1} สำหรับ ${label}`);inp.dataset.field=`${id}|${label}|${i}`;if(i===extra-1){/* some rows end with verdict in a dedicated cell, handled below */}td.appendChild(inp);tr.appendChild(td);cols.push(inp)}t.appendChild(tr);return {tr,cols};};
+const tbody=x=>document.querySelector('#'+x+' tbody');
+function textinput(id,val,idx,placeholder){let inp=document.createElement('input');inp.type='text';inp.className='mini';inp.dataset.field=`${id}|${val}|${idx}`;inp.placeholder=placeholder||'';inp.setAttribute('aria-label',`${id} ${val} ช่อง ${idx}`);return inp}
+function row(table,key,fields,answerAt){let tr=document.createElement('tr'), th=document.createElement('th');th.scope='row';th.textContent=key;tr.appendChild(th);let refs=[];fields.forEach((field,i)=>{let td=document.createElement('td');if(field==='verdict'){td.className='verdict';td.dataset.test=table;td.dataset.key=key;td.textContent='ยังไม่ตรวจ'}else{let inp=textinput(table,key,i);td.append(inp);refs.push(inp)}tr.append(td)});tbody(table).append(tr);return refs}
+nums.forEach(n=>row('t11',String(n),['binary','octal','hex','verdict','actual']));decs.forEach(n=>row('t12a',String(n),['bcd','verdict','actual']));grays.forEach(n=>row('t12b',n,['gray','sim','actual','verdict']));for(let n=0;n<16;n++)row('t13',bin4(n),['gray','sim','actual','verdict']);
+const $=id=>document.getElementById(id);const allFields=()=>Array.from(document.querySelectorAll('input[data-field],textarea[data-field],select[data-field]'));
+const storeKey='BEEE0005_LAB01_RESULTS_ONLY_v1';let autosave;
+function snapshot(){return {schema:'BEEE0005-LAB01-results-only-v1',savedAt:new Date().toISOString(),student:{id:$('studentId').value,name:$('studentName').value,group:$('group').value,date:$('labDate').value},fields:Object.fromEntries(allFields().map(x=>[x.dataset.field,x.type==='checkbox'?(x.checked?'yes':'no'):x.value]))}}
+function restore(v){if(!v||v.schema!=='BEEE0005-LAB01-results-only-v1'||!v.fields||typeof v.fields!=='object')throw Error('โครงสร้างไฟล์ไม่ตรงกับ Dashboard นี้');for(let k of ['id','name','group','date']){$(k==='id'?'studentId':k==='name'?'studentName':k==='date'?'labDate':k).value=String(v.student?.[k]??'')}allFields().forEach(x=>{const value=typeof v.fields[x.dataset.field]==='string'?v.fields[x.dataset.field]:'';if(x.type==='checkbox')x.checked=value==='yes';else x.value=value});document.querySelectorAll('.verdict').forEach(x=>x.textContent='ยังไม่ตรวจ');$('truthSummary').textContent='ยังไม่ได้ตรวจตาราง 1.3 — กรอกคำตอบและกดตรวจเพื่อดูจำนวนที่ถูก/ผิด/ยังไม่ครบ'}
+function status(msg){$('feedback').textContent=msg}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify(snapshot()));status('บันทึกข้อมูลบนเบราว์เซอร์นี้แล้ว')}catch(e){status('ไม่สามารถบันทึกอัตโนมัติได้: '+e.message+' — โปรดส่งออก JSON')}}
+function download(content,name,mime){const blob=new Blob(['\ufeff',content],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}
+const safeId=()=>($('studentId').value.trim()||'student').replace(/[^a-zA-Z0-9_-]/g,'_').slice(0,50);
+$('save').onclick=save;$('exportJSON').onclick=()=>{download(JSON.stringify(snapshot(),null,2),`LAB01_${safeId()}_results.json`,'application/json;charset=utf-8');status('ส่งออก JSON แล้ว')};
+const csv=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
+$('exportCSV').onclick=()=>{const d=snapshot();let lines=[['section','row','field','value'].map(csv).join(',')];Object.entries(d.student).forEach(([k,v])=>lines.push(['student','',k,v].map(csv).join(',')));Object.entries(d.fields).forEach(([k,v])=>{let parts=k.split('|');lines.push([parts[0],parts[1]||'',parts[2]||'',v].map(csv).join(','))});download(lines.join('\r\n'),`LAB01_${safeId()}_results.csv`,'text/csv;charset=utf-8');status('ส่งออก CSV แล้ว')};
+$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const obj=JSON.parse(await f.text());restore(obj);save();status('นำเข้า JSON และบันทึกแล้ว')}catch(err){status('นำเข้าไม่สำเร็จ: '+err.message)}finally{e.target.value=''}};
+$('print').onclick=()=>window.print();$('reset').onclick=()=>{if(!confirm('ต้องการล้างข้อมูลที่กรอกในไฟล์นี้หรือไม่? โปรดส่งออก JSON สำรองก่อน'))return;allFields().forEach(x=>{if(x.type==='checkbox')x.checked=false;else x.value=''});['studentId','studentName','group','labDate'].forEach(id=>$(id).value='');document.querySelectorAll('.verdict').forEach(x=>x.textContent='ยังไม่ตรวจ');save()};
+function norm(s){return String(s).trim().toUpperCase().replace(/\s+/g,'')}
+function validBaseValue(value,base){const v=norm(value);if(!v)return null;
+ const patterns={2:/^[01]+$/,8:/^[0-7]+$/,16:/^[0-9A-F]+$/};
+ if(!patterns[base].test(v))return null;
+ return parseInt(v,base);
+}
+function clearMark(inp,pending){const td=inp.closest('td');if(!td)return;
+ td.classList.remove('field-ok','field-error','field-missing','field-pending');
+ inp.classList.remove('answer-ok','answer-error','answer-missing');
+ inp.removeAttribute('aria-invalid');
+ td.querySelectorAll('.field-detail').forEach(x=>x.remove());
+ if(pending){td.classList.add('field-pending');const msg=document.createElement('small');msg.className='field-detail pending';msg.textContent='แก้ไขแล้ว — รอตรวจใหม่';td.append(msg)}
+}
+function mark(inp,status,message){clearMark(inp,false);const td=inp.closest('td');td.classList.add('field-'+status);
+ if(status!=='ok')inp.setAttribute('aria-invalid',status==='error'?'true':'false');
+ inp.classList.add('answer-'+status);
+ const msg=document.createElement('small');msg.className='field-detail '+(status==='error'?'':status);msg.textContent=message;td.append(msg)
+}
+function check(table){let rows=document.querySelectorAll('#t'+table+' tbody tr');let correct=0,missing=0,wrong=0;
+ rows.forEach(tr=>{const key=tr.querySelector('th').textContent;const verdict=tr.querySelector('.verdict');
+ let answers=[],bases=[],names=[];
+ if(table==='11'){let n=Number(key);answers=[n.toString(2).padStart(4,'0'),n.toString(8),n.toString(16).toUpperCase()];bases=[2,8,16];names=['ฐานสอง','ฐานแปด','ฐานสิบหก']}
+ else if(table==='12a'){answers=[bcd(Number(key))];names=['BCD']}
+ else{answers=[gray(key)];names=['Gray Code']}
+ const relevant=Array.from(tr.querySelectorAll('input')).slice(0,answers.length);
+ let results=[],hasEmpty=false;
+ relevant.forEach((inp,i)=>{const value=norm(inp.value);if(!value){hasEmpty=true;results.push(false);mark(inp,'missing','ยังไม่ได้กรอก '+names[i]);return}
+ let matches=false,reason='';
+ if(table==='11'){
+  let base=bases[i],num=validBaseValue(value,base);matches=num===Number(key);
+  if(num===null)reason='มีตัวเลขที่ใช้ไม่ได้ใน'+names[i];
+  else reason=`ค่าที่กรอกเท่ากับ ${num} ฐานสิบ แต่โจทย์กำหนด ${key}`;
+ }else{
+  matches=value===norm(answers[i]);
+  reason=table==='12a'?'ตรวจรหัส BCD 8421 ของแต่ละหลักฐานสิบอีกครั้ง':'ตรวจการ XOR ของบิตที่อยู่ติดกันอีกครั้ง';
+ }
+ results.push(matches);
+ mark(inp,matches?'ok':'error',matches?'ถูกต้อง ✓':reason);
+ });
+ if(hasEmpty){missing++;verdict.textContent='ยังกรอกไม่ครบ — ดูช่องสีเหลือง'}
+ else if(results.every(Boolean)){correct++;verdict.textContent='ถูกต้อง ✓'}
+ else{wrong++;let incorrect=results.map((v,i)=>v?'':names[i]).filter(Boolean);verdict.textContent='ผิด: '+incorrect.join(', ')}
+ });
+ if(table==='13')$('truthSummary').textContent=`ผลตรวจตารางที่ 1.3: ถูก ${correct} กรณี / ผิด ${wrong} กรณี / ยังไม่ครบ ${missing} กรณี (รวม ${rows.length} กรณี) — เป็นผลตรวจคำตอบใน Dashboard ไม่ใช่ผล FPGA จริง`;
+ status(`ตาราง ${table==='11'?'1.1':table==='12a'?'1.2 (BCD)':table==='12b'?'1.2 (Gray)':'1.3'} — ถูก ${correct} / ผิด ${wrong} / ยังไม่ครบ ${missing} แถว (เฉพาะคำทำนาย ไม่รวมผลจริง)`) }
+document.querySelectorAll('button[data-check]').forEach(btn=>btn.onclick=()=>check(btn.dataset.check));
+let t;document.addEventListener('input',e=>{if(e.target.matches('input,textarea,select')){
+ if(e.target.matches('input[data-field]')){const tr=e.target.closest('tr');const verdict=tr?.querySelector('.verdict');
+ if(verdict){const checkable=Array.from(tr.querySelectorAll('input')).slice(0,tr.closest('table').id==='t11'?3:1);
+ if(checkable.includes(e.target)){clearMark(e.target,true);verdict.textContent='แก้ไขแล้ว — รอตรวจใหม่'}}}
+ }
+ clearTimeout(t);t=setTimeout(save,500)});document.addEventListener('change',e=>{if(e.target.matches('select[data-field],input[type=checkbox][data-field]')){clearTimeout(t);t=setTimeout(save,150)}});try{let s=localStorage.getItem(storeKey);if(s){restore(JSON.parse(s));status('เรียกคืนข้อมูลที่บันทึกในเบราว์เซอร์นี้แล้ว')}else status('พร้อมบันทึกข้อมูล')}catch(e){status('ไม่สามารถเรียกคืนข้อมูลเดิมได้: '+e.message)}
+})();
+</script></body></html>
